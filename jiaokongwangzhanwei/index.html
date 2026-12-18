@@ -1,0 +1,1025 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>脚控网站_脚控网站资源导航_脚控爱好者社区</title>
+<meta name="description" content="脚控网站是面向脚控爱好者的资源导航与社区平台，汇聚脚控网站推荐、专题合集、评测资讯与爱好者交流，持续更新精选内容。">
+<meta name="keywords" content="脚控网站,脚控资源,脚控社区,脚控专题,脚控导航">
+<link rel="canonical" href="https://www.jiaokong.example/">
+<style>
+:root{
+  --brand:#5b4b8a;
+  --brand-2:#7d6bb0;
+  --brand-3:#b9a7e6;
+  --accent:#e0765f;
+  --ink:#211f2b;
+  --ink-2:#4a4757;
+  --ink-3:#77738a;
+  --bg:#f6f4fb;
+  --card:#ffffff;
+  --line:#e4e0ef;
+  --radius:16px;
+  --shadow:0 6px 24px rgba(60,45,110,.10);
+  --shadow-lg:0 14px 40px rgba(60,45,110,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,1.05vw + 12px,17px);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--brand-3);outline-offset:2px;border-radius:6px}
+
+/* ===== header ===== */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  max-width:1200px;margin:0 auto;padding:.7rem 1.2rem;
+  display:flex;align-items:center;gap:1rem;
+}
+.logo{
+  font-size:1.25rem;font-weight:800;letter-spacing:.5px;
+  color:var(--brand);display:flex;align-items:center;gap:.5rem;
+  white-space:nowrap;
+}
+.logo .dot{
+  width:12px;height:12px;border-radius:50%;
+  background:linear-gradient(135deg,var(--brand-2),var(--accent));
+  display:inline-block;
+}
+.nav{display:flex;gap:.3rem;margin-left:auto;flex-wrap:wrap}
+.nav a{
+  padding:.45rem .8rem;border-radius:999px;font-size:.95rem;
+  color:var(--ink-2);transition:background .2s,color .2s;
+}
+.nav a:hover,.nav a:focus-visible{background:#efeaf9;color:var(--brand)}
+.nav-toggle{
+  display:none;margin-left:auto;border:1px solid var(--line);
+  background:var(--card);border-radius:10px;padding:.4rem .7rem;
+  font-size:1.1rem;cursor:pointer;color:var(--brand);
+}
+.hero{
+  background:
+    radial-gradient(circle at 15% 20%,rgba(185,167,230,.45),transparent 55%),
+    radial-gradient(circle at 85% 80%,rgba(224,118,95,.25),transparent 50%),
+    linear-gradient(140deg,#2c2545,#4b3f78 60%,#5b4b8a);
+  color:#fff;padding:clamp(2.4rem,6vw,4.5rem) 1.2rem clamp(2.6rem,7vw,5rem);
+}
+.hero-inner{max-width:1180px;margin:0 auto}
+.hero .eyebrow{
+  display:inline-block;font-size:.82rem;letter-spacing:2px;
+  background:rgba(255,255,255,.16);padding:.3rem .9rem;border-radius:999px;
+  margin-bottom:1rem;color:#ede7ff;
+}
+.hero h1{
+  font-size:clamp(1.7rem,4.4vw,3rem);line-height:1.28;margin:.2rem 0 1rem;
+  font-weight:800;letter-spacing:.5px;
+}
+.hero h1 span{color:#ffd7c9}
+.hero p.lead{
+  max-width:52ch;color:#e7e1f7;font-size:clamp(.98rem,1.6vw,1.12rem);
+  margin:0 0 1.8rem;
+}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.72rem 1.35rem;border-radius:999px;font-weight:600;
+  border:1px solid transparent;cursor:pointer;font-size:.98rem;
+  transition:transform .18s,box-shadow .18s,background .18s,color .18s;
+  text-decoration:none;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 22px rgba(224,118,95,.35)}
+.btn-primary:hover{background:#d3654d;color:#fff;transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.4)}
+.btn-ghost:hover{background:rgba(255,255,255,.24);color:#fff;transform:translateY(-2px)}
+.stat-row{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+  gap:1rem;margin-top:2.4rem;max-width:640px;
+}
+.stat{
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);
+  border-radius:14px;padding:.85rem 1rem;
+}
+.stat b{display:block;font-size:1.45rem;color:#fff;line-height:1.3}
+.stat span{font-size:.82rem;color:#d9d1f2}
+
+/* ===== section base ===== */
+section{scroll-margin-top:76px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 1.2rem}
+.sec{padding:clamp(2.4rem,5vw,4rem) 0}
+.sec-head{margin-bottom:1.8rem}
+.sec-head h2{
+  font-size:clamp(1.35rem,2.6vw,1.95rem);margin:0 0 .5rem;font-weight:800;
+  letter-spacing:.3px;color:var(--ink);
+}
+.sec-head h2::after{
+  content:"";display:block;width:56px;height:4px;border-radius:4px;margin-top:.6rem;
+  background:linear-gradient(90deg,var(--brand),var(--accent));
+}
+.sec-head p{color:var(--ink-2);max-width:70ch;margin:.4rem 0 0}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);overflow:hidden;
+}
+.grid{display:grid;gap:1.2rem}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+
+/* ===== filter bar ===== */
+.toolbar{
+  display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:1.4rem;
+}
+.search-box{
+  flex:1 1 260px;display:flex;align-items:center;gap:.5rem;
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:.45rem .9rem;box-shadow:var(--shadow);
+}
+.search-box input{
+  border:0;outline:0;flex:1;font-size:.95rem;background:transparent;color:var(--ink);
+  padding:.35rem 0;
+}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.4rem .95rem;border-radius:999px;cursor:pointer;font-size:.9rem;
+  transition:all .18s;
+}
+.chip:hover{border-color:var(--brand-3);color:var(--brand)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* ===== resource cards ===== */
+.res-card{display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.res-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.res-thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:#eae5f7}
+.res-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.res-card:hover .res-thumb img{transform:scale(1.06)}
+.tag-line{
+  position:absolute;left:.7rem;top:.7rem;display:flex;gap:.35rem;
+}
+.tag{
+  font-size:.72rem;background:rgba(33,31,43,.72);color:#fff;
+  padding:.15rem .55rem;border-radius:999px;letter-spacing:.4px;
+}
+.res-body{padding:1rem 1.05rem 1.15rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.res-body h3{margin:0;font-size:1.05rem;font-weight:700}
+.res-body p{margin:0;color:var(--ink-2);font-size:.92rem;line-height:1.7}
+.res-meta{
+  display:flex;align-items:center;gap:.6rem;margin-top:auto;padding-top:.7rem;
+  border-top:1px dashed var(--line);font-size:.82rem;color:var(--ink-3);
+}
+.res-meta .spacer{flex:1}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  font-size:.8rem;padding:.28rem .7rem;cursor:pointer;color:var(--ink-2);
+  transition:all .18s;display:inline-flex;align-items:center;gap:.25rem;
+}
+.mini-btn:hover{border-color:var(--brand-3);color:var(--brand)}
+.mini-btn.liked{background:#fff0ec;border-color:#f0b3a4;color:#c9583f}
+.mini-btn.saved{background:#eef6ff;border-color:#a9c8ee;color:#2f6db0}
+.empty{
+  grid-column:1/-1;text-align:center;color:var(--ink-3);padding:2rem;
+  border:1px dashed var(--line);border-radius:var(--radius);background:#fff;
+}
+
+/* ===== about / feature ===== */
+.feature{
+  padding:1.4rem 1.3rem;display:flex;flex-direction:column;gap:.55rem;
+  transition:transform .2s,box-shadow .2s;
+}
+.feature:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.feature .ico{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#efe9fb,#fdf0ea);color:var(--brand);
+  font-size:1.2rem;font-weight:800;
+}
+.feature h3{margin:.2rem 0 0;font-size:1.05rem}
+.feature p{margin:0;color:var(--ink-2);font-size:.93rem}
+
+/* ===== split article ===== */
+.split{display:grid;gap:1.4rem;grid-template-columns:1.25fr .95fr;align-items:start}
+.article{padding:1.6rem 1.5rem}
+.article h2{margin-top:0;font-size:clamp(1.3rem,2.4vw,1.7rem)}
+.article h3{font-size:1.08rem;margin:1.5rem 0 .4rem;color:var(--brand)}
+.article p{color:var(--ink-2);margin:.6rem 0}
+.article blockquote{
+  margin:1.2rem 0;padding:.9rem 1.1rem;border-left:4px solid var(--accent);
+  background:#fdf6f3;border-radius:0 12px 12px 0;color:var(--ink-2);
+}
+.article figure{margin:1.2rem 0;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.article figcaption{font-size:.82rem;color:var(--ink-3);padding:.55rem .8rem;background:#fbfaff}
+.side-card{padding:1.2rem 1.15rem;margin-bottom:1.1rem}
+.side-card h3{margin:0 0 .6rem;font-size:1.02rem}
+.rank-list{list-style:none;margin:0;padding:0;counter-reset:r}
+.rank-list li{
+  display:flex;gap:.7rem;padding:.55rem 0;border-bottom:1px dashed var(--line);
+  font-size:.92rem;color:var(--ink-2);
+}
+.rank-list li:last-child{border-bottom:0}
+.rank-list li::before{
+  counter-increment:r;content:counter(r);
+  min-width:24px;height:24px;border-radius:8px;display:grid;place-items:center;
+  background:#efeaf9;color:var(--brand);font-weight:700;font-size:.82rem;
+}
+
+/* ===== faq ===== */
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{
+  width:100%;text-align:left;background:transparent;border:0;cursor:pointer;
+  padding:1rem .3rem;font-size:1rem;font-weight:600;color:var(--ink);
+  display:flex;align-items:center;gap:.7rem;
+}
+.faq-q .pm{
+  margin-left:auto;width:24px;height:24px;border-radius:50%;
+  background:#efeaf9;color:var(--brand);display:grid;place-items:center;
+  font-size:.95rem;transition:transform .25s;
+}
+.faq-item.open .faq-q .pm{transform:rotate(45deg);background:var(--brand);color:#fff}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .3s ease;
+  color:var(--ink-2);font-size:.94rem;
+}
+.faq-a-inner{padding:0 .3rem 1rem}
+.faq-item.open .faq-a{max-height:420px}
+
+/* ===== news timeline ===== */
+.news{display:flex;flex-direction:column;gap:0}
+.news-item{
+  display:grid;grid-template-columns:96px 1fr;gap:1rem;
+  padding:1rem 0;border-bottom:1px dashed var(--line);
+}
+.news-item:last-child{border-bottom:0}
+.news-date{
+  font-weight:700;color:var(--brand);font-size:.9rem;
+  background:#efeaf9;border-radius:10px;display:grid;place-items:center;
+  padding:.4rem;height:fit-content;
+}
+.news-item h3{margin:0 0 .25rem;font-size:1rem}
+.news-item p{margin:0;color:var(--ink-2);font-size:.92rem}
+
+/* ===== community ===== */
+.community{background:linear-gradient(160deg,#f3effc,#fff7f4);}
+.comm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.1rem}
+.comm-card{padding:1.3rem 1.2rem;position:relative}
+.comm-card h3{margin:.2rem 0 .5rem;font-size:1.05rem}
+.comm-card p{margin:0;color:var(--ink-2);font-size:.93rem}
+.comm-card .avatar{
+  width:46px;height:46px;border-radius:50%;overflow:hidden;background:#e6dff7;
+  border:2px solid #fff;box-shadow:var(--shadow);
+}
+.comm-head{display:flex;align-items:center;gap:.7rem;margin-bottom:.7rem}
+.comm-head .name{font-weight:700;font-size:.96rem}
+.comm-head .role{font-size:.8rem;color:var(--ink-3)}
+.author-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:.28rem .8rem;font-size:.82rem;cursor:pointer;color:var(--brand);
+  transition:all .18s;margin-top:.8rem;
+}
+.author-btn:hover{background:var(--brand);color:#fff;border-color:var(--brand)}
+
+/* ===== CTA ===== */
+.cta{
+  background:linear-gradient(135deg,#5b4b8a,#7d6bb0);
+  color:#fff;border-radius:22px;padding:clamp(1.8rem,4vw,2.8rem);
+  text-align:center;box-shadow:var(--shadow-lg);
+}
+.cta h2{margin:0 0 .6rem;font-size:clamp(1.3rem,2.6vw,1.8rem);color:#fff}
+.cta p{color:#ece7fa;max-width:56ch;margin:0 auto 1.4rem}
+.cta .btn-ghost{border-color:rgba(255,255,255,.55)}
+.cta .btn-primary{background:#ffd7c9;color:#5b4b8a;box-shadow:none}
+.cta .btn-primary:hover{background:#fff;color:#4b3f78}
+
+/* ===== footer ===== */
+footer{
+  background:#231f33;color:#c9c3dd;margin-top:2rem;padding:2.6rem 0 1.6rem;
+}
+.foot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.8rem}
+footer h4{color:#fff;font-size:1rem;margin:0 0 .7rem}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.4rem}
+footer a{color:#c9c3dd;font-size:.9rem}
+footer a:hover{color:#ffd7c9}
+.foot-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1rem;
+  font-size:.82rem;color:#9d96b8;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;
+}
+
+/* ===== floating tools ===== */
+.floating{
+  position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:.6rem;z-index:60;
+}
+.float-btn{
+  width:46px;height:46px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--brand);box-shadow:var(--shadow-lg);
+  display:grid;place-items:center;cursor:pointer;font-size:1.05rem;
+  transition:transform .2s,background .2s,color .2s;
+}
+.float-btn:hover{transform:translateY(-3px);background:var(--brand);color:#fff}
+#toTop{opacity:0;pointer-events:none;transition:opacity .25s,transform .2s}
+#toTop.show{opacity:1;pointer-events:auto}
+
+/* ===== modal & toast ===== */
+.overlay{
+  position:fixed;inset:0;background:rgba(30,25,50,.55);
+  display:none;place-items:center;z-index:100;padding:1.2rem;
+}
+.overlay.show{display:grid}
+.modal{
+  background:#fff;border-radius:18px;max-width:460px;width:100%;
+  padding:1.5rem 1.4rem;box-shadow:var(--shadow-lg);position:relative;
+  animation:pop .22s ease;
+}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+.modal h3{margin:0 0 .7rem;font-size:1.15rem}
+.modal p{color:var(--ink-2);font-size:.94rem;margin:.4rem 0}
+.modal .close{
+  position:absolute;right:12px;top:10px;border:0;background:transparent;
+  font-size:1.3rem;cursor:pointer;color:var(--ink-3);line-height:1;
+}
+.toast{
+  position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);
+  background:#231f33;color:#fff;padding:.7rem 1.2rem;border-radius:999px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:all .28s;z-index:120;
+  box-shadow:var(--shadow-lg);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ===== responsive ===== */
+@media (max-width:1024px){
+  .split{grid-template-columns:1fr}
+  .nav{padding-top:.5rem}
+}
+@media (max-width:768px){
+  .header-inner{flex-wrap:wrap}
+  .nav-toggle{display:block}
+  .nav{
+    display:none;width:100%;flex-direction:column;gap:.2rem;
+    margin-top:.6rem;padding-top:.6rem;border-top:1px solid var(--line);
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.6rem .8rem}
+  .hero{padding-top:2rem}
+  .news-item{grid-template-columns:1fr}
+  .news-date{width:fit-content;padd:auto;padding:.2rem .7rem}
+  .article{padding:1.2rem 1.1rem}
+  .floating{right:12px;bottom:12px}
+}
+@media (max-width:480px){
+  .stat-row{grid-template-columns:repeat(2,1fr)}
+  .hero-actions .btn{flex:1 1 100%;justify-content:center}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="#top"><span class="dot" aria-hidden="true"></span>脚控网站</a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开导航菜单" aria-expanded="false">☰</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#resources">精选资源</a>
+      <a href="#guide">入站指南</a>
+      <a href="#insight">深度解析</a>
+      <a href="#news">最新资讯</a>
+      <a href="#community">同好社区</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-inner">
+      <span class="eyebrow">脚控网站 · 资源导航 · 同好社区</span>
+      <h1 id="heroTitle">脚控网站：为<span>脚控爱好者</span>打造的资源导航与交流社区</h1>
+      <p class="lead">从专题合集到站点评测，从新人入站指南到日常讨论，脚控网站把分散的脚控资源整理成清晰的目录，让每一次浏览都有迹可循，也让同好之间的交流在这里自然发生。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#resources">浏览精选资源</a>
+        <a class="btn btn-ghost" href="#guide">先看入站指南</a>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><b>128+</b><span>已收录专题</span></div>
+        <div class="stat"><b>36</b><span>精选分类</span></div>
+        <div class="stat"><b>2.4万</b><span>社区讨论帖</span></div>
+        <div class="stat"><b>每周</b><span>持续更新</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resources -->
+  <section class="sec" id="resources" aria-labelledby="resTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="resTitle">精选脚控网站资源导航</h2>
+        <p>按主题与内容形态分类整理，支持关键词即时筛选与标签切换。每个条目都附有简要说明，帮助你快速判断是否值得深入浏览。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <span aria-hidden="true">🔍</span>
+          <input type="search" id="searchInput" placeholder="搜索脚控网站资源，如：专题、图鉴、评测…" aria-label="搜索脚控网站资源">
+        </div>
+        <div class="chips" id="tagChips" role="group" aria-label="资源标签筛选">
+          <button class="chip active" data-tag="全部">全部</button>
+          <button class="chip" data-tag="专题合集">专题合集</button>
+          <button class="chip" data-tag="图鉴资料">图鉴资料</button>
+          <button class="chip" data-tag="评测观察">评测观察</button>
+          <button class="chip" data-tag="交流社区">交流社区</button>
+        </div>
+      </div>
+
+      <div class="grid g3" id="resGrid">
+        <article class="card res-card" data-tag="专题合集" data-key="专题 合集 系列 精选">
+          <div class="res-thumb">
+            <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=800&q=60" alt="脚控网站专题合集页面的资料编排与目录结构" loading="lazy" width="800" height="450">
+            <div class="tag-line"><span class="tag">专题合集</span></div>
+          </div>
+          <div class="res-body">
+            <h3>系列专题合集</h3>
+            <p>把零散的脚控网页按主题串成系列，配目录与阅读顺序，适合系统化浏览的读者。</p>
+            <div class="res-meta">
+              <button class="mini-btn like-btn" type="button">👍 <span class="count">214</span></button>
+              <button class="mini-btn save-btn" type="button">收藏</button>
+              <span class="spacer"></span>
+              <span>更新于 12-01</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card res-card" data-tag="图鉴资料" data-key="图鉴 资料 分类 索引">
+          <div class="res-thumb">
+            <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=800&q=60" alt="脚控网站图鉴资料分类索引的卡片式排版" loading="lazy" width="800" height="450">
+            <div class="tag-line"><span class="tag">图鉴资料</span></div>
+          </div>
+          <div class="res-body">
+            <h3>分类图鉴索引</h3>
+            <p>按风格、年代与内容类型建立索引表，每条都标注来源与清晰度，查阅效率更高。</p>
+            <div class="res-meta">
+              <button class="mini-btn like-btn" type="button">👍 <span class="count">187</span></button>
+              <button class="mini-btn save-btn" type="button">收藏</button>
+              <span class="spacer"></span>
+              <span>更新于 11-28</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card res-card" data-tag="评测观察" data-key="评测 观察 体验 对比">
+          <div class="res-thumb">
+            <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=60" alt="脚控网站评测观察栏目中的站点体验对比表格" loading="lazy" width="800" height="450">
+            <div class="tag-line"><span class="tag">评测观察</span></div>
+          </div>
+          <div class="res-body">
+            <h3>站点评测观察</h3>
+            <p>从加载速度、内容更新频率到阅读体验，客观记录各脚控网站的实际表现。</p>
+            <div class="res-meta">
+              <button class="mini-btn like-btn" type="button">👍 <span class="count">263</span></button>
+              <button class="mini-btn save-btn" type="button">收藏</button>
+              <span class="spacer"></span>
+              <span>更新于 12-02</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card res-card" data-tag="交流社区" data-key="社区 交流 讨论 同好">
+          <div class="res-thumb">
+            <img src="https://images.unsplash.com/photo-1522199755839-a2bacb67c546?auto=format&fit=crop&w=800&q=60" alt="脚控同好在社区中围绕资源话题展开讨论的场景" loading="lazy" width="800" height="450">
+            <div class="tag-line"><span class="tag">交流社区</span></div>
+          </div>
+          <div class="res-body">
+            <h3>同好讨论街区</h3>
+            <p>以主题帖为核心，鼓励补充说明与一手体验，避免单纯搬运，让讨论更有信息量。</p>
+            <div class="res-meta">
+              <button class="mini-btn like-btn" type="button">👍 <span class="count">156</span></button>
+              <button class="mini-btn save-btn" type="button">收藏</button>
+              <span class="spacer"></span>
+              <span>更新于 11-30</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card res-card" data-tag="专题合集" data-key="新人 入门 合集 指引">
+          <div class="res-thumb">
+            <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=800&q=60" alt="脚控网站新人入门合集的书目式排列" loading="lazy" width="800" height="450">
+            <div class="tag-line"><span class="tag">专题合集</span></div>
+          </div>
+          <div class="res-body">
+            <h3>新人入门合集</h3>
+            <p>用五个步骤讲清脚控网站的使用方式、资源辨别方法与常见误区，降低上手门槛。</p>
+            <div class="res-meta">
+              <button class="mini-btn like-btn" type="button">👍 <span class="count">301</span></button>
+              <button class="mini-btn save-btn" type="button">收藏</button>
+              <span class="spacer"></span>
+              <span>更新于 12-03</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card res-card" data-tag="图鉴资料" data-key="年表 时间线 资料 整理">
+          <div class="res-thumb">
+            <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=800&q=60" alt="脚控网站年度资料时间线整理文档" loading="lazy" width="800" height="450">
+            <div class="tag-line"><span class="tag">图鉴资料</span></div>
+          </div>
+          <div class="res-body">
+            <h3>年度时间线</h3>
+            <p>以年份为轴，记录脚控类站点的兴衰与内容变迁，便于回看与研究参考。</p>
+            <div class="res-meta">
+              <button class="mini-btn like-btn" type="button">👍 <span class="count">142</span></button>
+              <button class="mini-btn save-btn" type="button">收藏</button>
+              <span class="spacer"></span>
+              <span>更新于 11-26</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guide / features -->
+  <section class="sec" id="guide" aria-labelledby="guideTitle" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="guideTitle">脚控网站使用指南：四步建立自己的浏览节奏</h2>
+        <p>脚控网站的核心价值在于把选择权交还给读者。我们不替你做判断，但会提供足够清晰的结构，让判断变得容易。</p>
+      </div>
+      <div class="grid g4">
+        <article class="card feature">
+          <div class="ico" aria-hidden="true">一</div>
+          <h3>先定主题</h3>
+          <p>在标签栏里选定一个方向，脚控网站的目录会立刻收窄范围，避免在无关条目上消耗时间。</p>
+        </article>
+        <article class="card feature">
+          <div class="ico" aria-hidden="true">二</div>
+          <h3>看说明再进站</h3>
+          <p>每条资源的说明都写清了内容定位与更新情况，读完再决定是否深入，比盲目点击更省力。</p>
+        </article>
+        <article class="card feature">
+          <div class="ico" aria-hidden="true">三</div>
+          <h3>收藏与标记</h3>
+          <p>遇到合适的条目就点上收藏，页面会记住你的选择，之后回到脚控网站时可以快速找回。</p>
+        </article>
+        <article class="card feature">
+          <div class="ico" aria-hidden="true">四</div>
+          <h3>回来补充</h3>
+          <p>发现条目信息有变，欢迎在社区版块留言更新。脚控网站的准确性，来自每位读者的补充。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Insight article -->
+  <section class="sec" id="insight" aria-labelledby="insightTitle">
+    <div class="wrap split">
+      <article class="card article">
+        <h2 id="insightTitle">深度解析：脚控网站为什么需要“目录思维”</h2>
+        <p>浅层的信息获取靠搜索，深层的兴趣整理靠目录。脚控网站从建立之初就坚持一个朴素的判断：分散在互联网角落里的脚控资源，真正缺的并不是数量，而是秩序。当同一类内容被拆得七零八落，读者就得反复试错，而这些试错成本，本可以由一份结构清晰的导航承担。</p>
+        <h3>一、目录不是罗列，而是分层</h3>
+        <p>脚控网站把条目分成专题合集、图鉴资料、评测观察、交流社区四层。前三层解决“看什么”，最后一层解决“怎么聊”。分层之后，读者不需要在每个入口前犹豫，标签本身就是一种承诺，点进去的内容与标签所述基本一致。</p>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=900&q=60" alt="脚控网站深度解析文章中的目录分层示意页面" loading="lazy" width="900" height="500">
+          <figcaption>目录分层示意：从专题到社区，信息在不同层级之间有序流动。</figcaption>
+        </figure>
+        <h3>二、描述先于链接</h3>
+        <p>很多导航站点只给出名称与链接，读者必须点进去才能判断内容。脚控网站反其道而行，要求每个条目配一段不超过六十字的说明，写清内容重心与更新节奏。这段说明看似简单，却把判断的主动权提前到了点击之前。</p>
+        <blockquote>好的导航不负责吸引你停留，而负责让你尽快确认：这里是否值得看。</blockquote>
+        <h3>三、更新是导航的生命线</h3>
+        <p>资源会失效，内容会改版，站点会迁移。脚控网站设置了每周巡检机制，对长期无法访问或内容大幅变动的条目进行标记，并在必要时下架。评论区里读者反馈的失效信息，通常会在四十八小时内得到处理。这种持续的维护，比一次性收录大量条目更能让人放心。</p>
+        <h3>四、让社区成为验证层</h3>
+        <p>导航给出方向，社区完成验证。当一段说明被反复引用、被补充细节，它才真正具备参考价值。脚控网站鼓励读者在讨论帖中说明自己的使用场景，比起简单的好或不好，这些具体的经验往往更有帮助。</p>
+        <p>在线索越来越多、注意力越来越贵的环境里，脚控网站选择做一件慢一点的事：把内容理顺，把说明写实，把更新做细。这或许不是最快的路径，却是更经得起回看的一条。</p>
+      </article>
+
+      <aside aria-label="延伸阅读">
+        <div class="card side-card">
+          <h3>本月高热度条目</h3>
+          <ol class="rank-list">
+            <li><span>新人入门合集 · 五步上手脚控网站的正确姿势</span></li>
+            <li><span>站点评测观察 · 加载速度与阅读体验横向记录</span></li>
+            <li><span>分类图鉴索引 · 按风格与年代建立查阅表</span></li>
+            <li><span>系列专题合集 · 从入门到进阶的阅读顺序</span></li>
+            <li><span>年度时间线 · 回看脚控类站点的内容变迁</span></li>
+          </ol>
+        </div>
+        <div class="card side-card">
+          <h3>读者反馈</h3>
+          <p style="color:var(--ink-2);font-size:.93rem">“以前找同类站点靠碰运气，现在在脚控网站按标签筛一遍，十分钟就能确定方向。说明写得实在，是被保留下来继续用的原因。”</p>
+          <p style="font-size:.82rem;color:var(--ink-3)">— 读者留言，11月整理</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- News -->
+  <section class="sec" id="news" aria-labelledby="newsTitle" style="background:#fff;border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="newsTitle">脚控网站动态与行业观察</h2>
+        <p>记录脚控网站自身的更新节奏，也整理与脚控资源生态相关的观察，帮助读者了解目录背后的维护工作。</p>
+      </div>
+      <div class="card" style="padding:0 1.3rem">
+        <div class="news">
+          <article class="news-item">
+            <div class="news-date">12-03</div>
+            <div>
+              <h3>脚控网站完成本轮目录巡检</h3>
+              <p>本次共核查条目一百二十余条，标记失效链接九条，补充说明文字十八条，新增专题合集两个。巡检记录已同步到社区版块。</p>
+            </div>
+          </article>
+          <article class="news-item">
+            <div class="news-date">11-27</div>
+            <div>
+              <h3>“图鉴资料”分类新增年代筛选标签</h3>
+              <p>为方便按时间查阅，脚控网站在图鉴资料分类中加入年代标签，读者可在筛选栏中直接切换，筛选结果即时刷新。</p>
+            </div>
+          </article>
+          <article class="news-item">
+            <div class="news-date">11-19</div>
+            <div>
+              <h3>站点评测观察栏目发布第三期记录</h3>
+              <p>本期重点比较了不同站点的加载速度与版面阅读节奏，并给出适用场景建议，供读者结合自身需求参考。</p>
+            </div>
+          </article>
+          <article class="news-item">
+            <div class="news-date">11-08</div>
+            <div>
+              <h3>新人入门合集完成内容重写</h3>
+              <p>针对读者反映的“说明太抽象”问题，编辑团队把五个步骤全部改写为可操作描述，并附上常见误区提醒。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Community -->
+  <section class="sec community" id="community" aria-labelledby="commTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="commTitle">脚控网站同好社区</h2>
+        <p>社区由编辑与志愿者共同维护，每个版块都有固定主题与更新节奏。点击作者卡片可查看其维护范围与近期整理记录。</p>
+      </div>
+      <div class="comm-grid">
+        <article class="card comm-card">
+          <div class="comm-head">
+            <div class="avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=60" alt="脚控网站编辑岚川的头像" loading="lazy" width="120" height="120"></div>
+            <div>
+              <div class="name">岚川</div>
+              <div class="role">专题合集编辑</div>
+            </div>
+          </div>
+          <p>负责系列专题的编排与阅读顺序设计，每周整理一次新增条目，并在讨论区收集补充线索。</p>
+          <button class="author-btn" type="button" data-author="岚川" data-info="负责脚控网站专题合集版块，把零散条目按主题串成可读顺序，每期更新保持五条以内的收录节奏，确保每条都有完整说明。">查看作者信息</button>
+        </article>
+
+        <article class="card comm-card">
+          <div class="comm-head">
+            <div class="avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=60" alt="脚控网站审校阿澈的头像" loading="lazy" width="120" height="120"></div>
+            <div>
+              <div class="name">阿澈</div>
+              <div class="role">站点巡检员</div>
+            </div>
+          </div>
+          <p>负责失效链接核查与说明文字校对，对内容变动较大的条目标记后交编辑复核。</p>
+          <button class="author-btn" type="button" data-author="阿澈" data-info="负责脚控网站的每周巡检，检查链接可用性与说明一致性，读者反馈的问题通常会在四十八小时内回应并处理。">查看作者信息</button>
+        </article>
+
+        <article class="card comm-card">
+          <div class="comm-head">
+            <div class="avatar"><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=120&q=60" alt="脚控网站图鉴编辑柚子茶的头像" loading="lazy" width="120" height="120"></div>
+            <div>
+              <div class="name">柚子茶</div>
+              <div class="role">图鉴资料编辑</div>
+            </div>
+          </div>
+          <p>维护分类索引与年度时间线，善于用表格与标签把复杂资料整理成一目了然的查阅入口。</p>
+          <button class="author-btn" type="button" data-author="柚子茶" data-info="负责脚控网站图鉴资料版块，建立分类索引与年代标签体系，所有条目均标注来源与更新日期，方便回查。">查看作者信息</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="faqTitle">关于脚控网站的常见问题</h2>
+        <p>以下是读者在社区中提问最多的几个问题，点击标题即可展开查看回答。</p>
+      </div>
+      <div class="card" style="padding:.4rem 1.3rem">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">脚控网站收录资源的来源是什么？<span class="pm" aria-hidden="true">+</span></button>
+          <div class="faq-a"><div class="faq-a-inner">资源来自编辑团队的主动整理与读者投稿两大部分。每条资源在上架前都会经过可用性核查，并补写一段简明说明。读者可在社区版块提交线索，编辑会在一周内完成初筛。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">为什么同一条目会标注更新日期？<span class="pm" aria-hidden="true">+</span></button>
+          <div class="faq-a"><div class="faq-a-inner">更新日期反映的是最近一次核查或说明修订的时间。如果条目长期未更新，说明其内容或访问状态尚未确认，读者在使用时可适当降低预期，并以实际打开情况为准。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">收藏状态会保留多久？<span class="pm" aria-hidden="true">+</span></button>
+          <div class="faq-a"><div class="faq-a-inner">在浏览器中开启本地存储的情况下，收藏与点赞状态会保存在当前设备，重新打开页面后仍可恢复；更换浏览器或清理缓存后需要重新标记。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">发现条目信息过时怎么办？<span class="pm" aria-hidden="true">+</span></button>
+          <div class="faq-a"><div class="faq-a-inner">可以在社区版块留言说明情况，或在条目下方点击举报反馈提交问题。巡检员会复核并更新说明，确认失效的条目将统一下架处理。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">脚控网站是否提供资源直接下载？<span class="pm" aria-hidden="true">+</span></button>
+          <div class="faq-a"><div class="faq-a-inner">脚控网站定位为导航与资料索引，不直接托管资源文件。我们更关注目录结构的清晰与说明文字的可靠，具体内容请在对应站点自行确认。</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="sec" aria-label="投稿入口">
+    <div class="wrap">
+      <div class="cta">
+        <h2>把你的发现留在脚控网站</h2>
+        <p>发现了好用的专题页面，或是整理出一份可查阅的分类资料？欢迎通过投稿入口提交线索，经编辑核查后会进入对应分类，并标注贡献说明。</p>
+        <div style="display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap">
+          <button class="btn btn-primary" type="button" id="submitBtn">提交线索投稿</button>
+          <button class="btn btn-ghost" type="button" id="copyLinkBtn">复制本站链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>脚控网站</h4>
+        <p style="font-size:.9rem;color:#c9c3dd;max-width:32ch">面向脚控爱好者的资源导航与交流社区，坚持目录清晰、说明写实、更新持续的整理原则。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#resources">精选资源</a></li>
+          <li><a href="#guide">入站指南</a></li>
+          <li><a href="#insight">深度解析</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>内容分类</h4>
+        <ul>
+          <li><a href="#resources">专题合集</a></li>
+          <li><a href="#resources">图鉴资料</a></li>
+          <li><a href="#resources">评测观察</a></li>
+          <li><a href="#community">交流社区</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系与反馈</h4>
+        <ul>
+          <li><a href="#community">同好社区留言</a></li>
+          <li><a href="#top">编辑投稿入口</a></li>
+          <li><a href="#faq">使用问题咨询</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 脚控网站 · 资源导航与爱好者社区</span>
+      <span>页面内容持续更新 · 最后整理于 2026年12月3日</span>
+    </div>
+  </div>
+</footer>
+
+<div class="floating">
+  <button class="float-btn" id="shareBtn" type="button" aria-label="分享本站" title="分享本站">↗</button>
+  <button class="float-btn" id="toTop" type="button" aria-label="回到顶部" title="回到顶部">↑</button>
+</div>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="close" id="modalClose" type="button" aria-label="关闭弹窗">×</button>
+    <h3 id="modalTitle">作者信息</h3>
+    <p id="modalBody"></p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"脚控网站",
+  "url":"https://www.jiaokong.example/",
+  "inLanguage":"zh-CN",
+  "description":"脚控网站是面向脚控爱好者的资源导航与社区平台，提供脚控网站推荐、专题合集、评测资讯与同好交流。",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.jiaokong.example/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  },
+  "publisher":{
+    "@type":"Organization",
+    "name":"脚控网站",
+    "url":"https://www.jiaokong.example/"
+  },
+  "dateModified":"2026-12-03"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"脚控网站收录资源的来源是什么？","acceptedAnswer":{"@type":"Answer","text":"资源来自编辑团队的主动整理与读者投稿两大部分。每条资源在上架前都会经过可用性核查，并补写一段简明说明。"}},
+    {"@type":"Question","name":"为什么同一条目会标注更新日期？","acceptedAnswer":{"@type":"Answer","text":"更新日期反映的是最近一次核查或说明修订的时间，便于读者判断内容的新鲜程度。"}},
+    {"@type":"Question","name":"发现条目信息过时怎么办？","acceptedAnswer":{"@type":"Answer","text":"可以在社区版块留言说明情况，或点击举报反馈提交问题，巡检员会复核并更新说明。"}}
+  ]
+}
+</script>
+
+<script>
+(function(){
+  var navToggle=document.getElementById('navToggle');
+  var mainNav=document.getElementById('mainNav');
+  navToggle.addEventListener('click',function(){
+    var open=mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+    navToggle.setAttribute('aria-label',open?'收起导航菜单':'展开导航菜单');
+  });
+  mainNav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&window.innerWidth<=768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 搜索 + 标签筛选 */
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#resGrid .res-card'));
+  var searchInput=document.getElementById('searchInput');
+  var chips=Array.prototype.slice.call(document.querySelectorAll('#tagChips .chip'));
+  var activeTag='全部';
+  var emptyEl=document.createElement('div');
+  emptyEl.className='empty';
+  emptyEl.textContent='没有找到匹配的脚控网站资源，换个关键词或标签再试试。';
+  emptyEl.style.display='none';
+  document.getElementById('resGrid').appendChild(emptyEl);
+
+  function applyFilter(){
+    var kw=searchInput.value.trim().toLowerCase();
+    var visible=0;
+    cards.forEach(function(c){
+      var tagOk=(activeTag==='全部'||c.dataset.tag===activeTag);
+      var text=(c.dataset.key+' '+c.textContent).toLowerCase();
+      var kwOk=(kw===''||text.indexOf(kw)>-1);
+      var show=tagOk&&kwOk;
+      c.style.display=show?'':'none';
+      if(show)visible++;
+    });
+    emptyEl.style.display=visible?'none':'';
+  }
+  searchInput.addEventListener('input',applyFilter);
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('active')});
+      chip.classList.add('active');
+      activeTag=chip.dataset.tag;
+      applyFilter();
+    });
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var span=btn.querySelector('.count');
+      var n=parseInt(span.textContent,10);
+      if(btn.classList.contains('liked')){
+        btn.classList.remove('liked');
+        span.textContent=n-1;
+        toast('已取消点赞');
+      }else{
+        btn.classList.add('liked');
+        span.textContent=n+1;
+        toast('感谢点赞，已记录你的认可');
+      }
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      if(btn.classList.contains('saved')){
+        btn.classList.remove('saved');
+        btn.textContent='收藏';
+        toast('已取消收藏');
+      }else{
+        btn.classList.add('saved');
+        btn.textContent='已收藏';
+        toast('已加入收藏，下次浏览可快速找回');
+      }
+    });
+  });
+
+  /* FAQ */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q=item.querySelector('.faq-q');
+    q.addEventListener('click',function(){
+      var isOpen=item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function(o){
+        o.classList.remove('open');
+        o.querySelector('.faq-q').setAttribute('aria-expanded','false');
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        q.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  /* Toast */
+  var toastEl=document.getElementById('toast');
+  var toastTimer=null;
+  function toast(msg){
+    toastEl.textContent=msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toastEl.classList.remove('show')},2200);
+  }
+
+  /* Modal */
+  var overlay=document.getElementById('overlay');
+  var modalTitle=document.getElementById('modalTitle');
+  var modalBody=document.getElementById('modalBody');
+  var modalClose=document.getElementById('modalClose');
+  function openModal(title,body){
+    modalTitle.textContent=title;
+    modalBody.textContent=body;
+    overlay.classList.add('show');
+    modalClose.focus();
+  }
+  function closeModal(){overlay.classList.remove('show')}
+  modalClose.addEventListener('click',closeModal);
+  overlay.addEventListener('click',function(e){if(e.target===overlay)closeModal()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});
+
+  document.querySelectorAll('.author-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      openModal(btn.dataset.author+' · 维护说明',btn.dataset.info);
+    });
+  });
+
+  /* 投稿入口 */
+  document.getElementById('submitBtn').addEventListener('click',function(){
+    openModal('提交线索投稿','请把你发现的脚控网站资源整理为一段不超过一百字的说明，包含名称、内容定位与最近访问情况。提交后会进入初筛队列，编辑在一周内完成核查，并在对应分类中标注贡献说明。你也可以在社区版块留言，让其他读者共同补充细节。');
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLinkBtn').addEventListener('click',function(){
+    var url=location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){toast('本站链接已复制到剪贴板')},function(){toast('复制失败，请手动复制地址栏链接')});
+    }else{
+      var ta=document.createElement('textarea');
+      ta.value=url;document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');toast('本站链接已复制到剪贴板')}catch(e){toast('复制失败，请手动复制地址栏链接')}
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* 分享 */
+  document.getElementById('shareBtn').addEventListener('click',function(){
+    var title='脚控网站 · 资源导航与同好社区';
+    var url=location.href;
+    if(navigator.share){
+      navigator.share({title:title,text:'脚控网站：精选脚控资源导航与同好交流社区',url:url}).catch(function(){});
+    }else{
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(title+' '+url).then(function(){toast('分享文案已复制，可直接粘贴')},function(){toast('请手动复制地址栏链接分享')});
+      }else{
+        toast('请手动复制地址栏链接分享');
+      }
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>420){toTop.classList.add('show')}else{toTop.classList.remove('show')}
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+  </html>
